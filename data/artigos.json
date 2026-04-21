@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "nextjs-introducao",
+    "titulo": "Introdução ao Next.js",
+    "autor": "Kayky",
+    "data": "2026-04-20",
+    "conteudo": "Next.js é um framework React que facilita criação de apps modernas."
+  },
+  {
+    "slug": "rotas-dinamicas",
+    "titulo": "Rotas Dinâmicas no Next.js",
+    "autor": "Kayky",
+    "data": "2026-04-20",
+    "conteudo": "Rotas dinâmicas permitem criar páginas baseadas na URL."
+  }
+]

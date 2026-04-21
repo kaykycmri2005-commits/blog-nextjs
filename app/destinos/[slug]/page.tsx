@@ -1,31 +1,27 @@
-const destinos: any = {
-  rio: {
-    nome: "Rio de Janeiro",
-    descricao: "Cidade maravilhosa com praias e o Cristo Redentor.",
-  },
-  salvador: {
-    nome: "Salvador",
-    descricao: "Cultura forte, música e praias incríveis.",
-  },
-  sp: {
-    nome: "São Paulo",
-    descricao: "Cidade grande, negócios e vida noturna intensa.",
-  },
-};
+import artigos from "../../../../data/artigos";
 
-export default async function DestinoPage({ params }: any) {
+export default async function ArtigoPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
 
-  const destino = destinos[slug];
+  const artigo = artigos.find((a) => a.slug === slug);
 
-  if (!destino) {
-    return <h1>❌ Destino não encontrado</h1>;
+  if (!artigo) {
+    return (
+      <div>
+        <h1>❌ Artigo não encontrado</h1>
+        <p>Slug procurado: {slug}</p>
+      </div>
+    );
   }
 
   return (
     <div>
-      <h1>🌎 {destino.nome}</h1>
-      <p>{destino.descricao}</p>
+      <h1>{artigo.titulo}</h1>
+      <p>{artigo.conteudo}</p>
     </div>
   );
 }
